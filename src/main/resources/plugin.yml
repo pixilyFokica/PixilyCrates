@@ -1,0 +1,14 @@
+name: PixilyCrates
+version: 1.0.0
+main: com.pixily.crates.PixilyCratesPlugin
+api-version: '1.21'
+author: pixily
+commands:
+  pixilycrates:
+    description: Glavna komanda za Pixily Crates
+    aliases: [pcrates, pcr]
+    usage: /<command> givekey|setblock|preview|reload
+permissions:
+  pixilycrates.admin:
+    description: Admin pristup za Pixily Crates
+    default: op
