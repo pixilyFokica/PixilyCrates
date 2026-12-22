@@ -1,24 +1,29 @@
-name: VerseSMP
-version: 1.0.0
-main: me.pixily.antiquity.AntiquityPlugin
-api-version: '1.21'
-commands:
-  antiquity:
-    description: Daje Antiquity (God Spear)
-    permission: versesmp.admin
-    usage: /antiquity [give <igrac>]
-  godantiquity:
-    description: Daje God Antiquity (Duplo jaci God Spear + 20 HP armora)
-    permission: versesmp.admin
-    usage: /godantiquity [give <igrac>]
-  flail:
-    description: Daje Flail (Mace sa sword cooldown-om, Density 8 i Wind Burst 2)
-    permission: versesmp.admin
-    usage: /flail [give <igrac>]
-  superflail:
-    description: Daje Super Flail (Duplo jaci Flail + desni klik 10 srca bypass armor)
-    permission: versesmp.admin
-    usage: /superflail [give <igrac>]
-permissions:
-  versesmp.admin:
-    default: op
+name: Build Verse SMP Plugin
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v5
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Build with Maven
+        run: mvn -B package --file pom.xml
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: VerseSMP-Plugin
+          path: target/VerseSMP-1.0.0.jar
