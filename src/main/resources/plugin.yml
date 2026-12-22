@@ -1,14 +1,24 @@
-name: PixilyCrates
+name: VerseSMP
 version: 1.0.0
-main: com.pixily.crates.PixilyCratesPlugin
+main: me.pixily.antiquity.AntiquityPlugin
 api-version: '1.21'
-author: pixily
 commands:
-  pixilycrates:
-    description: Glavna komanda za Pixily Crates
-    aliases: [pcrates, pcr]
-    usage: /<command> givekey|setblock|preview|reload
+  antiquity:
+    description: Daje Antiquity (God Spear)
+    permission: versesmp.admin
+    usage: /antiquity [give <igrac>]
+  godantiquity:
+    description: Daje God Antiquity (Duplo jaci God Spear + 20 HP armora)
+    permission: versesmp.admin
+    usage: /godantiquity [give <igrac>]
+  flail:
+    description: Daje Flail (Mace sa sword cooldown-om, Density 8 i Wind Burst 2)
+    permission: versesmp.admin
+    usage: /flail [give <igrac>]
+  superflail:
+    description: Daje Super Flail (Duplo jaci Flail + desni klik 10 srca bypass armor)
+    permission: versesmp.admin
+    usage: /superflail [give <igrac>]
 permissions:
-  pixilycrates.admin:
-    description: Admin pristup za Pixily Crates
+  versesmp.admin:
     default: op
